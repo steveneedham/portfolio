@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="en" data-surface="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The War on Cars — Columbus Tour Case Study | Steven Needham — Urban Strategist</title>
+  <meta name="description" content="Steven Needham’s case study on brokering Spin’s sponsorship of the Life After Cars Columbus book tour, supplying bikes for a community-led ride, and demonstrating a deconstructed e-bike." />
+
+  <link rel="canonical" href="https://steveneedham.github.io/portfolio/war-on-cars-columbus-case-study.html" />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Steven Needham — Operations &amp; Systems" />
+  <meta property="og:title" content="Life After Cars: Bridging Private Fleets and Public Advocacy" />
+  <meta property="og:description" content="A Columbus case study in sponsorship development, fleet support for a community-led ride, and a hands-on e-bike demonstration." />
+  <meta property="og:url" content="https://steveneedham.github.io/portfolio/war-on-cars-columbus-case-study.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Life After Cars: Bridging Private Fleets and Public Advocacy" />
+  <meta name="twitter:description" content="A Columbus case study in sponsorship development, fleet support for a community-led ride, and a hands-on e-bike demonstration." />
+
+  <!-- Google Fonts: Fraunces (optical serif), Inter (UI/body), JetBrains Mono (labels/metadata) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       DESIGN SYSTEM TOKENS
+       Default: Paper Surface (#F6F3EC)
+       Switchable via data-surface="paper" | "dark" | "daylight"
+       ===================================================================== */
+    :root,
+    html[data-surface="paper"] {
+      --surface-page: #F6F3EC;
+      --surface-nav: rgba(246, 243, 236, 0.88);
+      --panel: #EFEAE0;
+      --panel-line: #DCD5C4;
+      --text-primary: #14171C;
+      --text-muted: #5B6270;
+      --text-muted-dim: #737A88;
+      --accent-ops: #B5791F;
+      --accent-ops-dim: #E0C38F;
+      --accent-sys: #1F8478;
+      --accent-sys-dim: #A9E1D9;
+      --chip-bg: transparent;
+    }
+
+    html[data-surface="dark"] {
+      --surface-page: #14171C;
+      --surface-nav: rgba(20, 23, 28, 0.88);
+      --panel: #1B1F27;
+      --panel-line: #2C3340;
+      --text-primary: #F3F4F6;
+      --text-muted: #A6B0C0;
+      --text-muted-dim: #7F8A9C;
+      --accent-ops: #E8A33D;
+      --accent-ops-dim: #6B4F24;
+      --accent-sys: #4FD1C5;
+      --accent-sys-dim: #1F5B55;
+      --chip-bg: transparent;
+    }
+
+    html[data-surface="daylight"] {
+      --surface-page: #FDF8F0;
+      --surface-nav: rgba(253, 248, 240, 0.88);
+      --panel: #FBF5ED;
+      --panel-line: #E6D9C5;
+      --text-primary: #1A1C20;
+      --text-muted: #5C5B57;
+      --text-muted-dim: #807B73;
+      --accent-ops: #C47B14;
+      --accent-ops-dim: #F4C986;
+      --accent-sys: #1E7E82;
+      --accent-sys-dim: #A6DFE2;
+      --chip-bg: transparent;
+    }
+
+    /* Typography families */
+    :root {
+      --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --max-w: 1080px;
+      --nav-h: 64px;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--surface-page);
+      color: var(--text-primary);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      background-color: var(--surface-page);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Accessibility: 2px amber focus ring */
+    :focus-visible {
+      outline: 2px solid var(--accent-ops);
+      outline-offset: 2px;
+      border-radius: 3px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration-color: var(--panel-line);
+      text-underline-offset: 3px;
+      transition: color 0.15s ease, text-decoration-color 0.15s ease;
+    }
+
+    a:hover {
+      color: var(--accent-ops);
+      text-decoration-color: var(--accent-ops);
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--text-primary);
+      color: var(--surface-page);
+      padding: 10px 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      z-index: 1000;
+    }
+    .skip-link:focus {
+      left: 12px;
+      top: 12px;
+    }
+
+    /* =====================================================================
+       FIXED TRANSLUCENT TOP NAV
+       ===================================================================== */
+    .site-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-h);
+      background-color: var(--surface-nav);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--panel-line);
+      z-index: 100;
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sep {
+      color: var(--text-muted-dim);
+      margin: 0 2px;
+    }
+
+    .brand-sub {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .ref-id {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding-right: 12px;
+      border-right: 1px solid var(--panel-line);
+    }
+
+    /* Surface Switcher */
+    .surface-switcher {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--panel-line);
+      border-radius: 3px;
+      overflow: hidden;
+      background: transparent;
+    }
+
+    .surface-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      border-right: 1px solid var(--panel-line);
+      padding: 6px 9px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .surface-btn:last-child {
+      border-right: 0;
+    }
+
+    .surface-btn:hover {
+      color: var(--text-primary);
+      background-color: var(--panel);
+    }
+
+    .surface-btn[aria-pressed="true"] {
+      color: var(--text-primary);
+      background-color: var(--panel);
+      font-weight: 500;
+      box-shadow: inset 0 -2px 0 var(--accent-ops);
+    }
+
+    .print-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      border: 1px solid var(--panel-line);
+      border-radius: 3px;
+      padding: 6px 10px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .print-btn:hover {
+      border-color: var(--accent-ops);
+      background-color: var(--panel);
+    }
+
+    /* =====================================================================
+       MAIN CONTAINER & VERTICAL RHYTHM
+       ===================================================================== */
+    .page-shell {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: calc(var(--nav-h) + 56px) 24px 72px 24px;
+    }
+
+    /* =====================================================================
+       HERO / DOCUMENT HEADER
+       ===================================================================== */
+    .hero {
+      padding-bottom: 36px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-ops);
+      margin: 0 0 18px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent-ops);
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-optical-sizing: auto;
+      font-weight: 400;
+      font-size: clamp(2rem, 4.4vw, 3.35rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 0 0 20px 0;
+      max-width: 22ch;
+      color: var(--text-primary);
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent-ops);
+      font-weight: 400;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+      line-height: 1.55;
+      color: var(--text-muted);
+      max-width: 64ch;
+      margin: 0 0 28px 0;
+    }
+
+    /* Tag Chips */
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 32px 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tag-chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: var(--chip-bg);
+      border: 1px solid var(--panel-line);
+      border-radius: 3px;
+      padding: 4px 10px;
+    }
+
+    /* Compact Metadata Band */
+    .meta-band {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px 28px;
+      padding: 20px 0;
+      border-top: 1px solid var(--panel-line);
+      border-bottom: 1px solid var(--panel-line);
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .meta-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted-dim);
+    }
+
+    .meta-value {
+      font-size: 14.5px;
+      line-height: 1.4;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .meta-value.mono {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 400;
+    }
+
+    /* =====================================================================
+       PORTFOLIO GRID CARD PREVIEW
+       ===================================================================== */
+    .card-preview {
+      margin: 44px 0 60px 0;
+      padding: 24px 28px;
+      background-color: var(--panel);
+      border: 1px solid var(--panel-line);
+      border-left: 3px solid var(--accent-ops);
+      border-radius: 3px;
+    }
+
+    .card-preview-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--panel-line);
+    }
+
+    .card-preview-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-ops);
+      font-weight: 500;
+    }
+
+    .card-preview-dest {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .card-preview-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 500;
+      line-height: 1.3;
+      margin: 0 0 8px 0;
+      color: var(--text-primary);
+    }
+
+    .card-preview-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin: 0 0 12px 0;
+    }
+
+    .card-preview-copy {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-primary);
+      margin: 0;
+      max-width: 72ch;
+    }
+
+    /* =====================================================================
+       NUMBERED SECTIONS
+       ===================================================================== */
+    .case-section {
+      padding: 44px 0;
+      border-top: 1px solid var(--panel-line);
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .section-kicker .num {
+      color: var(--accent-ops);
+      font-weight: 500;
+    }
+
+    .case-section h2 {
+      font-family: var(--font-serif);
+      font-optical-sizing: auto;
+      font-weight: 400;
+      font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      margin: 0;
+      color: var(--text-primary);
+    }
+
+    .prose {
+      max-width: 66ch;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--text-primary);
+    }
+
+    .prose p {
+      margin: 0 0 16px 0;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* =====================================================================
+       02 / EVIDENCE FLOW SEQUENCE
+       ===================================================================== */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      border: 1px solid var(--panel-line);
+      border-radius: 3px;
+      background-color: var(--surface-page);
+      overflow: hidden;
+    }
+
+    .flow-step {
+      padding: 18px 14px;
+      border-right: 1px solid var(--panel-line);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      background-color: var(--surface-page);
+    }
+
+    .flow-step:last-child {
+      border-right: 0;
+    }
+
+    .flow-stage {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent-ops);
+      font-weight: 500;
+    }
+
+    .flow-arrow {
+      color: var(--text-muted-dim);
+      font-size: 12px;
+    }
+
+    .flow-step.outcome .flow-stage {
+      color: var(--accent-sys);
+    }
+
+    .flow-step p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: var(--text-primary);
+    }
+
+    /* =====================================================================
+       03 / EXECUTION & CAPABILITIES (DESIGNED VS INTEGRATED)
+       ===================================================================== */
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .cap-col {
+      padding: 24px;
+      border: 1px solid var(--panel-line);
+      border-radius: 3px;
+      background-color: var(--panel);
+    }
+
+    .cap-col.designed {
+      border-top: 2px solid var(--accent-ops);
+    }
+
+    .cap-col.integrated {
+      border-top: 2px solid var(--accent-sys);
+    }
+
+    .cap-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .cap-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .designed .cap-badge {
+      color: var(--accent-ops);
+    }
+    .designed .cap-dot {
+      background-color: var(--accent-ops);
+    }
+
+    .integrated .cap-badge {
+      color: var(--accent-sys);
+    }
+    .integrated .cap-dot {
+      background-color: var(--accent-sys);
+    }
+
+    .cap-col h3 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin: 0 0 14px 0;
+      color: var(--text-primary);
+    }
+
+    .cap-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .cap-list li {
+      padding: 10px 0;
+      border-top: 1px solid var(--panel-line);
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--text-primary);
+    }
+
+    .cap-list li strong {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 2px;
+      color: var(--text-primary);
+    }
+
+    /* =====================================================================
+       04 / SPECIFICATION TABLE & TAKEAWAY
+       ===================================================================== */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--panel-line);
+      border-radius: 3px;
+      margin-bottom: 28px;
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 14.5px;
+    }
+
+    .spec-table thead th {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background-color: var(--panel);
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--panel-line);
+    }
+
+    .spec-table tbody td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--panel-line);
+      vertical-align: top;
+      color: var(--text-primary);
+    }
+
+    .spec-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .spec-key {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      width: 28%;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent-sys);
+      border: 1px solid var(--accent-sys-dim);
+      padding: 3px 8px;
+      border-radius: 3px;
+    }
+
+    .status-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent-sys);
+    }
+
+    .takeaway-box {
+      padding: 22px 24px;
+      border-left: 2px solid var(--accent-sys);
+      background-color: var(--panel);
+      max-width: 70ch;
+    }
+
+    .takeaway-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-sys);
+      margin: 0 0 8px 0;
+      font-weight: 500;
+    }
+
+    .takeaway-box p {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: var(--text-primary);
+    }
+
+    /* =====================================================================
+       05 / PRESS, PARTNERS & EVENT ARCHIVE
+       ===================================================================== */
+    .archive-subsection {
+      padding-top: 8px;
+    }
+
+    .archive-subsection + .archive-subsection {
+      margin-top: 36px;
+      padding-top: 32px;
+      border-top: 1px solid var(--panel-line);
+    }
+
+    .archive-subhead {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 0 0 18px 0;
+    }
+
+    .partner-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--panel-line);
+      border-left: 1px solid var(--panel-line);
+      background-color: var(--surface-page);
+    }
+
+    .partner-cell {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 18px;
+      border-right: 1px solid var(--panel-line);
+      border-bottom: 1px solid var(--panel-line);
+      text-decoration: none;
+      background-color: var(--surface-page);
+      transition: background-color 0.15s ease;
+    }
+
+    .partner-cell:hover {
+      background-color: var(--panel);
+      color: var(--text-primary);
+    }
+
+    .partner-cell-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .partner-name {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--text-primary);
+    }
+
+    .partner-role {
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .ext-icon {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      color: var(--text-muted-dim);
+      margin-top: 3px;
+      transition: color 0.15s ease, transform 0.15s ease;
+    }
+
+    .partner-cell:hover .ext-icon,
+    .press-link:hover .ext-icon {
+      color: var(--accent-ops);
+      transform: translate(1px, -1px);
+    }
+
+    .partner-url {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent-ops);
+      word-break: break-all;
+    }
+
+    .press-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--panel-line);
+    }
+
+    .press-row {
+      display: grid;
+      grid-template-columns: 185px minmax(0, 1fr) auto;
+      gap: 16px 24px;
+      align-items: baseline;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--panel-line);
+    }
+
+    .press-source {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .press-detail {
+      min-width: 0;
+    }
+
+    .press-title {
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--text-primary);
+      margin: 0 0 3px 0;
+    }
+
+    .press-note {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .press-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      text-decoration: none;
+      padding: 5px 10px;
+      border: 1px solid var(--panel-line);
+      border-radius: 3px;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .press-link:hover {
+      border-color: var(--accent-ops);
+      background-color: var(--panel);
+      color: var(--accent-ops);
+    }
+
+    .archive-note {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border: 1px solid var(--panel-line);
+      border-left: 2px solid var(--accent-ops);
+      background-color: var(--panel);
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .archive-note strong {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-ops);
+      margin-right: 6px;
+      font-weight: 500;
+    }
+
+    /* =====================================================================
+       FOOTER
+       ===================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--panel-line);
+      padding: 28px 0 48px 0;
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .footer-brand {
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-ops);
+      text-decoration: underline;
+    }
+
+    /* =====================================================================
+       RESPONSIVE BREAKPOINTS
+       ===================================================================== */
+    @media (max-width: 960px) {
+      .flow-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .flow-step {
+        border-bottom: 1px solid var(--panel-line);
+      }
+      .flow-step:nth-child(2n) {
+        border-right: 0;
+      }
+      .flow-step:nth-last-child(-n+2) {
+        border-bottom: 0;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav-inner {
+        padding: 0 16px;
+      }
+      .ref-id,
+      .brand-sep,
+      .brand-sub {
+        display: none;
+      }
+      .page-shell {
+        padding: calc(var(--nav-h) + 36px) 18px 56px 18px;
+      }
+      .meta-band {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px 20px;
+      }
+      .cap-grid {
+        grid-template-columns: 1fr;
+      }
+      .partner-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .press-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      .press-link {
+        justify-self: start;
+        margin-top: 4px;
+      }
+      .card-preview {
+        padding: 20px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .meta-band,
+      .flow-grid,
+      .partner-grid {
+        grid-template-columns: 1fr;
+      }
+      .flow-step {
+        border-right: 0;
+        border-bottom: 1px solid var(--panel-line);
+      }
+      .flow-step:last-child {
+        border-bottom: 0;
+      }
+      .flow-arrow {
+        transform: rotate(90deg);
+      }
+      .print-btn {
+        display: none;
+      }
+    }
+
+    /* =====================================================================
+       PRINT STYLES
+       ===================================================================== */
+    @media print {
+      @page {
+        margin: 14mm 14mm 16mm 14mm;
+      }
+      html, body, html[data-surface] {
+        --surface-page: #FFFFFF !important;
+        --panel: #F7F5F0 !important;
+        --panel-line: #CFC8B8 !important;
+        --text-primary: #111317 !important;
+        --text-muted: #4B5260 !important;
+        --text-muted-dim: #666E7C !important;
+        --accent-ops: #9A6414 !important;
+        --accent-sys: #186B61 !important;
+        background: #FFFFFF !important;
+        color: #111317 !important;
+      }
+      .site-nav {
+        position: static;
+        backdrop-filter: none;
+        border-bottom: 1px solid #CFC8B8;
+        height: auto;
+        padding-bottom: 10px;
+      }
+      .surface-switcher,
+      .print-btn,
+      .skip-link {
+        display: none !important;
+      }
+      .page-shell {
+        padding: 20px 0 0 0;
+        max-width: 100%;
+      }
+      .case-section,
+      .card-preview,
+      .cap-col,
+      .flow-grid,
+      .table-wrap,
+      .takeaway-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      a {
+        text-decoration: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to case study content</a>
+
+  <!-- Fixed Translucent Top Nav -->
+  <header class="site-nav" role="banner">
+    <div class="nav-inner">
+      <a class="brand" href="https://steveneedham.github.io/portfolio/" aria-label="Steven Needham — Urban Strategist portfolio home">
+        <!-- Inline SVG hairline route-and-hub logo mark -->
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M3 18L9.5 11.5L14 14L21 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="3" cy="18" r="2" fill="var(--surface-page)" stroke="currentColor" stroke-width="1.4" />
+          <circle cx="9.5" cy="11.5" r="2" fill="var(--surface-page)" stroke="currentColor" stroke-width="1.4" />
+          <circle cx="21" cy="6.5" r="2.2" fill="var(--accent-ops)" />
+        </svg>
+        <span class="brand-text">Steven Needham <span class="brand-sep">—</span> <span class="brand-sub">Urban Strategist</span></span>
+      </a>
+
+      <div class="nav-controls">
+        <span class="ref-id">Ref: SN–2026–WOC</span>
+
+        <!-- Surface Switcher: Paper / Dark Ops / Sunny Daylight -->
+        <div class="surface-switcher" role="group" aria-label="Color surface theme">
+          <button type="button" class="surface-btn" data-set-surface="paper" aria-pressed="true">Paper</button>
+          <button type="button" class="surface-btn" data-set-surface="dark" aria-pressed="false">Dark</button>
+          <button type="button" class="surface-btn" data-set-surface="daylight" aria-pressed="false">Day</button>
+        </div>
+
+        <button type="button" class="print-btn" id="printBtn" aria-label="Print case study">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9V2h12v7" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <rect x="6" y="14" width="12" height="8" />
+          </svg>
+          <span>Print</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-shell">
+    <!-- 1. Hero / Document Header -->
+    <section class="hero" aria-labelledby="case-title">
+      <p class="eyebrow">Case Study · Columbus, OH · April 27–28, 2026</p>
+      <h1 id="case-title">Bridging Private Fleets and <em>Public Advocacy</em>: The War on Cars Live in Columbus</h1>
+      <p class="hero-subtitle">How Steven Needham brokered Spin’s sponsorship of the <em>Life After Cars</em> Columbus tour, supplied bikes for a community-led ride, and brought a deconstructed e-bike to the first-night reception for discussion.</p>
+
+      <ul class="tag-row" aria-label="Capabilities and topics">
+        <li class="tag-chip">Stakeholder Partnerships</li>
+        <li class="tag-chip">Shared Micromobility</li>
+        <li class="tag-chip">Civic Engagement</li>
+        <li class="tag-chip">Event Operations</li>
+      </ul>
+
+      <div class="meta-band" role="region" aria-label="Case study metadata">
+        <div class="meta-item">
+          <span class="meta-label">Event</span>
+          <span class="meta-value"><em>Life After Cars</em> Columbus Tour</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Role</span>
+          <span class="meta-value">Local Operations &amp; Sponsorship Coordination (Spin)</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Venue</span>
+          <span class="meta-value">Wexner Center for the Arts (Apr 28) · Seventh Son Brewing (Apr 27 reception)</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Co-Sponsors</span>
+          <span class="meta-value">Spin · Transit Columbus · OSU CURA</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Community Ride Leads</span>
+          <span class="meta-value">Yay Bikes! · Transit Columbus</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Reference ID</span>
+          <span class="meta-value mono">SN–2026–WOC</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Portfolio Grid Card Preview -->
+    <aside class="card-preview" aria-label="Case study summary">
+      <div class="card-preview-head">
+        <span class="card-preview-label">Case Study Summary</span>
+        <span class="card-preview-dest">Partnerships · Event Operations</span>
+      </div>
+      <h2 class="card-preview-title">The War on Cars — <em>Life After Cars</em> Columbus Tour Sponsorship &amp; Community Activation</h2>
+      <p class="card-preview-meta">Local Operations &amp; Sponsorship Coordination (Spin) · April 27–28, 2026 · Columbus, OH</p>
+      <p class="card-preview-copy">Brokered Spin’s co-sponsorship of Doug Gordon and Sarah Goodyear’s <em>Life After Cars</em> Columbus tour, provided Spin bikes for a ride led by Yay Bikes! and Transit Columbus, and supported a demonstration featuring a deconstructed e-bike available for examination and discussion at the opening reception.</p>
+    </aside>
+
+    <!-- 3. Section 01 / The Challenge -->
+    <section class="case-section" aria-labelledby="sec-challenge">
+      <div class="section-head">
+        <span class="section-kicker"><span class="num">01 /</span> Context &amp; Problem Framing</span>
+        <h2 id="sec-challenge">The Challenge</h2>
+      </div>
+      <div class="prose">
+        <p>Shared micromobility operators frequently struggle to earn durable credibility with local urbanists, researchers, and transit advocates. Standard corporate sponsorships—a logo placed on a slide deck or a printed flyer at the door—rarely shift perception or build real trust with the civic organizations doing year-round work on a city’s streets.</p>
+        <p>When Doug Gordon and Sarah Goodyear brought <em>The War on Cars</em> and their <em>Life After Cars</em> book tour to Columbus in April 2026, the opportunity was to move past passive underwriting. Rather than treating the stop as a standalone evening lecture at the Wexner Center for the Arts, the goal was to align Spin with Ohio State University’s Center for Urban and Regional Analysis (CURA), Transit Columbus, and Yay Bikes! in a way that put real fleet operations in service of the local cycling community.</p>
+      </div>
+    </section>
+
+    <!-- 4. Section 02 / Evidence Flow Sequence -->
+    <section class="case-section" aria-labelledby="sec-flow">
+      <div class="section-head">
+        <span class="section-kicker"><span class="num">02 /</span> Operational Progression</span>
+        <h2 id="sec-flow">Evidence Flow Sequence</h2>
+      </div>
+
+      <div class="flow-grid" role="list" aria-label="Evidence flow from problem to outcome">
+        <div class="flow-step" role="listitem">
+          <span class="flow-stage">Problem <span class="flow-arrow" aria-hidden="true">→</span></span>
+          <p>Passive logo sponsorships rarely build authentic trust between private fleet operators and local transit advocates.</p>
+        </div>
+        <div class="flow-step" role="listitem">
+          <span class="flow-stage">Input <span class="flow-arrow" aria-hidden="true">→</span></span>
+          <p><em>Life After Cars</em> book tour routing through Columbus with Transit Columbus and OSU CURA organizing the Wexner Center program.</p>
+        </div>
+        <div class="flow-step" role="listitem">
+          <span class="flow-stage">Process <span class="flow-arrow" aria-hidden="true">→</span></span>
+          <p>Brokered Spin’s co-sponsorship and provided bikes to support the ride led by Yay Bikes! and Transit Columbus.</p>
+        </div>
+        <div class="flow-step" role="listitem">
+          <span class="flow-stage">Decision <span class="flow-arrow" aria-hidden="true">→</span></span>
+          <p>Pair sponsorship with practical fleet support and a hands-on e-bike demonstration at the first-night reception.</p>
+        </div>
+        <div class="flow-step" role="listitem">
+          <span class="flow-stage">Output <span class="flow-arrow" aria-hidden="true">→</span></span>
+          <p>Co-sponsored Wexner Center discussion, a community-led ride using Spin bikes, and a deconstructed e-bike available for discussion at the opening reception.</p>
+        </div>
+        <div class="flow-step outcome" role="listitem">
+          <span class="flow-stage">Outcome</span>
+          <p>A visible example of an operator supporting community-led active transportation, with both a real-world ride and an opportunity to discuss the technology behind an e-bike.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Section 03 / Execution & Capabilities -->
+    <section class="case-section" aria-labelledby="sec-capabilities">
+      <div class="section-head">
+        <span class="section-kicker"><span class="num">03 /</span> Scope of Delivery</span>
+        <h2 id="sec-capabilities">Execution &amp; Capabilities</h2>
+      </div>
+
+      <div class="cap-grid">
+        <div class="cap-col designed">
+          <span class="cap-badge"><span class="cap-dot" aria-hidden="true"></span>Designed · Workflow &amp; Partnership Ownership</span>
+          <h3>Cross-Sector Alignment</h3>
+          <ul class="cap-list">
+            <li>
+              <strong>Co-Sponsorship Positioning</strong>
+              Brokered Spin’s sponsorship deal alongside Transit Columbus and Ohio State’s CURA, connecting a private fleet operator with civic advocates and academic partners.
+            </li>
+            <li>
+              <strong>Community-First Partnership</strong>
+              Kept the operator’s contribution focused on sponsorship and practical fleet resources while Yay Bikes! and Transit Columbus led the community ride.
+            </li>
+          </ul>
+        </div>
+
+        <div class="cap-col integrated">
+          <span class="cap-badge"><span class="cap-dot" aria-hidden="true"></span>Integrated · System &amp; Fleet Connectivity</span>
+          <h3>On-the-Ground Fleet Execution</h3>
+          <ul class="cap-list">
+            <li>
+              <strong>Bike Provisioning</strong>
+              Provided Spin bikes for the community ride, including bikes used by the visiting authors. Yay Bikes! and Transit Columbus led the ride.
+            </li>
+            <li>
+              <strong>Hands-On E-Bike Demonstration</strong>
+              At the first-night reception, helped demonstrate a deconstructed e-bike that was available for attendees to examine and discuss.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Section 04 / Event Specification & Key Takeaways -->
+    <section class="case-section" aria-labelledby="sec-spec">
+      <div class="section-head">
+        <span class="section-kicker"><span class="num">04 /</span> Record &amp; Synthesis</span>
+        <h2 id="sec-spec">Event Specification &amp; Key Takeaways</h2>
+      </div>
+
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th scope="col">Field</th>
+              <th scope="col">Specification</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="spec-key">Event</td>
+              <td><em>Life After Cars</em> Columbus Tour (Doug Gordon &amp; Sarah Goodyear)</td>
+            </tr>
+            <tr>
+              <td class="spec-key">Venue</td>
+              <td>Wexner Center for the Arts (discussion, April 28); Seventh Son Brewing (opening reception, April 27)</td>
+            </tr>
+            <tr>
+              <td class="spec-key">Co-Sponsors</td>
+              <td>Spin, Transit Columbus, OSU Center for Urban and Regional Analysis (CURA)</td>
+            </tr>
+            <tr>
+              <td class="spec-key">Community Ride Leads</td>
+              <td>Yay Bikes! and Transit Columbus</td>
+            </tr>
+            <tr>
+              <td class="spec-key">Steven’s Scope</td>
+              <td>Brokered sponsorship; supplied Spin bikes; supported deconstructed e-bike demonstration at the opening reception.</td>
+            </tr>
+            <tr>
+              <td class="spec-key">Location &amp; Date</td>
+              <td>Columbus, OH · April 27–28, 2026</td>
+            </tr>
+            <tr>
+              <td class="spec-key">Public Status</td>
+              <td><span class="status-pill">Event and Spin-bike use corroborated</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="takeaway-box">
+        <p class="takeaway-label">Core Takeaway</p>
+        <p>Effective urban mobility partnerships do not stop at a sponsorship check. When private operators put real operational resources behind community-led rides and public conversations, advocates gain the capacity to scale their events, riders experience real-world utility, and cities see operators willing to show up as civic partners—not just vendors.</p>
+      </div>
+    </section>
+
+    <!-- 7. Section 05 / Press, Partners & Event Archive -->
+    <section class="case-section" aria-labelledby="sec-archive">
+      <div class="section-head">
+        <span class="section-kicker"><span class="num">05 /</span> Sources &amp; Verification</span>
+        <h2 id="sec-archive">Press, Partners &amp; Event Archive</h2>
+      </div>
+
+      <p class="archive-note"><strong>Evidence scope</strong>Public sources corroborate the April 27 reception, April 28 discussion, Spin’s co-sponsorship, and the visiting hosts’ use of Spin bikes. Steven Needham’s sponsorship work, bike provisioning, the ride leadership attribution, and the deconstructed e-bike demonstration are documented here as his firsthand operational account, not as independently verified third-party claims.</p>
+
+      <!-- Subsection 1: Partner & Organization Websites -->
+      <div class="archive-subsection">
+        <h3 class="archive-subhead">Partner &amp; Organization Websites</h3>
+        <div class="partner-grid" role="list" aria-label="Partner and organization websites">
+          <a class="partner-cell" role="listitem" href="https://cura.osu.edu/" target="_blank" rel="noopener noreferrer">
+            <div class="partner-cell-top">
+              <div>
+                <div class="partner-name">Ohio State CURA</div>
+                <div class="partner-role">Center for Urban and Regional Analysis</div>
+              </div>
+              <svg class="ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7" />
+                <path d="M8 7h9v9" />
+              </svg>
+            </div>
+            <span class="partner-url">cura.osu.edu</span>
+          </a>
+
+          <a class="partner-cell" role="listitem" href="https://transitcolumbus.org/" target="_blank" rel="noopener noreferrer">
+            <div class="partner-cell-top">
+              <div>
+                <div class="partner-name">Transit Columbus</div>
+                <div class="partner-role">Local Transit &amp; Mobility Advocacy</div>
+              </div>
+              <svg class="ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7" />
+                <path d="M8 7h9v9" />
+              </svg>
+            </div>
+            <span class="partner-url">transitcolumbus.org</span>
+          </a>
+
+          <a class="partner-cell" role="listitem" href="https://www.spin.app/" target="_blank" rel="noopener noreferrer">
+            <div class="partner-cell-top">
+              <div>
+                <div class="partner-name">Spin Mobility</div>
+                <div class="partner-role">Shared Micromobility Co-Sponsor</div>
+              </div>
+              <svg class="ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7" />
+                <path d="M8 7h9v9" />
+              </svg>
+            </div>
+            <span class="partner-url">spin.app</span>
+          </a>
+
+          <a class="partner-cell" role="listitem" href="https://www.yaybikes.com/" target="_blank" rel="noopener noreferrer">
+            <div class="partner-cell-top">
+              <div>
+                <div class="partner-name">Yay Bikes!</div>
+                <div class="partner-role">Community Group Ride Co-Lead</div>
+              </div>
+              <svg class="ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7" />
+                <path d="M8 7h9v9" />
+              </svg>
+            </div>
+            <span class="partner-url">yaybikes.com</span>
+          </a>
+
+          <a class="partner-cell" role="listitem" href="https://wexarts.org/" target="_blank" rel="noopener noreferrer">
+            <div class="partner-cell-top">
+              <div>
+                <div class="partner-name">Wexner Center for the Arts</div>
+                <div class="partner-role">Evening Lecture Venue, OSU</div>
+              </div>
+              <svg class="ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7" />
+                <path d="M8 7h9v9" />
+              </svg>
+            </div>
+            <span class="partner-url">wexarts.org</span>
+          </a>
+
+          <a class="partner-cell" role="listitem" href="https://thewaroncars.org/" target="_blank" rel="noopener noreferrer">
+            <div class="partner-cell-top">
+              <div>
+                <div class="partner-name">The War on Cars Podcast</div>
+                <div class="partner-role">Tour Hosts: Doug Gordon &amp; Sarah Goodyear</div>
+              </div>
+              <svg class="ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7" />
+                <path d="M8 7h9v9" />
+              </svg>
+            </div>
+            <span class="partner-url">thewaroncars.org</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Subsection 2: Official Event Announcements & Press Coverage -->
+      <div class="archive-subsection">
+        <h3 class="archive-subhead">Official Event Announcements &amp; Press Coverage</h3>
+        <ul class="press-list">
+          <li class="press-row">
+            <span class="press-source">OSU CURA Event Page</span>
+            <div class="press-detail">
+              <p class="press-title">“Life After Cars with Sarah Goodyear and Doug Gordon”</p>
+              <p class="press-note">April 28, 2026 — official listing naming Spin as co-sponsor.</p>
+            </div>
+            <a class="press-link" aria-label="Open source: Life After Cars with Sarah Goodyear and Doug Gordon" href="https://cura.osu.edu/events/person-live-event-life-after-cars-sarah-goodyear-and-doug-gordon" target="_blank" rel="noopener noreferrer">
+              <span>Open</span>
+              <svg class="ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7" />
+                <path d="M8 7h9v9" />
+              </svg>
+            </a>
+          </li>
+
+          <li class="press-row">
+            <span class="press-source">Transit Columbus</span>
+            <div class="press-detail">
+              <p class="press-title">“Life After Cars (a War on Cars event)”</p>
+              <p class="press-note">April 28, 2026 — official listing naming Spin as co-host.</p>
+            </div>
+            <a class="press-link" aria-label="Open source: Life After Cars (a War on Cars event)" href="https://transitcolumbus.org/events/life-after-cars-a-war-on-cars-event" target="_blank" rel="noopener noreferrer">
+              <span>Open</span>
+              <svg class="ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7" />
+                <path d="M8 7h9v9" />
+              </svg>
+            </a>
+          </li>
+
+          <li class="press-row">
+            <span class="press-source">Transit Columbus Reception</span>
+            <div class="press-detail">
+              <p class="press-title">Life After Cars Meet &amp; Greet</p>
+              <p class="press-note">April 27, 2026 — official listing for the opening reception at Seventh Son Brewing. The e-bike demonstration is described in Steven’s firsthand account.</p>
+            </div>
+            <a class="press-link" aria-label="Open source: Life After Cars Meet and Greet" href="https://transitcolumbus.org/events/life-after-cars-a-war-on-cars-event-aa2g9" target="_blank" rel="noopener noreferrer">Open</a>
+          </li>
+          
+          <li class="press-row">
+            <span class="press-source">OSU CURA News Post</span>
+            <div class="press-detail">
+              <p class="press-title">“Columbus Underground Features Upcoming CURA Event”</p>
+              <p class="press-note">University press post highlighting local coverage of the Columbus tour stop.</p>
+            </div>
+            <a class="press-link" aria-label="Open source: Columbus Underground Features Upcoming CURA Event" href="https://cura.osu.edu/news/news-columbus-underground-features-upcoming-cura-event" target="_blank" rel="noopener noreferrer">
+              <span>Open</span>
+              <svg class="ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7" />
+                <path d="M8 7h9v9" />
+              </svg>
+            </a>
+          </li>
+
+          <li class="press-row">
+            <span class="press-source">WOSU All Sides</span>
+            <div class="press-detail">
+              <p class="press-title">“Can we free ourselves from our dependency on cars?”</p>
+              <p class="press-note">In the April 28 interview, Sarah Goodyear confirmed that the visiting hosts rode Spin bikes during their Columbus tour.</p>
+            </div>
+            <a class="press-link" aria-label="Open source: Can we free ourselves from our dependency on cars?" href="https://www.wosu.org/show/all-sides/2026-04-28/can-we-free-ourselves-from-our-dependency-on-cars" target="_blank" rel="noopener noreferrer">
+              <span>Open</span>
+              <svg class="ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7" />
+                <path d="M8 7h9v9" />
+              </svg>
+            </a>
+          </li>
+
+          <li class="press-row">
+            <span class="press-source">Columbus Underground</span>
+            <div class="press-detail">
+              <p class="press-title">Rescheduled: The ‘War on Cars’ Comes to Columbus</p>
+              <p class="press-note">February 2, 2026 — local reporting confirms the weather-related change from the January event dates to April.</p>
+            </div>
+            <a class="press-link" aria-label="Open source: Rescheduled: The ‘War on Cars’ Comes to Columbus" href="https://columbusunderground.com/the-war-on-cars-comes-to-columbus-bw1/" target="_blank" rel="noopener noreferrer">
+              <span>Open</span>
+              <svg class="ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7" />
+                <path d="M8 7h9v9" />
+              </svg>
+            </a>
+          </li>
+        </ul>
+
+        <p class="archive-note"><strong>Archival Note</strong>The January 21 CURA news post records the original January 27 event date. Columbus Underground reported the weather-related rescheduling to April 28, 2026.</p>
+      </div>
+    </section>
+
+    <!-- 8. Footer -->
+    <footer class="site-footer" role="contentinfo">
+      <div>
+        <span class="footer-brand">Steven Needham</span> — Operations &amp; Systems · The Urban Strategist · Columbus, Ohio
+      </div>
+      <nav class="footer-links" aria-label="External links">
+        <a href="https://theurbanstrategist.com" target="_blank" rel="noopener">theurbanstrategist.com</a>
+        <a href="https://steveneedham.github.io/portfolio/" target="_blank" rel="noopener">steveneedham.github.io/portfolio</a>
+        <a href="https://bsky.app/profile/urbanstrategist.bsky.social" target="_blank" rel="noopener">@urbanstrategist.bsky.social</a>
+      </nav>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const buttons = document.querySelectorAll('.surface-btn');
+      const printBtn = document.getElementById('printBtn');
+      const STORAGE_KEY = 'us_case_surface';
+
+      function applySurface(surface) {
+        if (!['paper', 'dark', 'daylight'].includes(surface)) return;
+        root.setAttribute('data-surface', surface);
+        buttons.forEach(function (btn) {
+          const isActive = btn.getAttribute('data-set-surface') === surface;
+          btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        });
+        try {
+          localStorage.setItem(STORAGE_KEY, surface);
+        } catch (err) {
+          // Ignore storage errors in restricted contexts
+        }
+      }
+
+      // Restore saved preference if present
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved && ['paper', 'dark', 'daylight'].includes(saved)) {
+          applySurface(saved);
+        }
+      } catch (err) {
+        // Default remains Paper Surface
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applySurface(btn.getAttribute('data-set-surface'));
+        });
+      });
+
+      if (printBtn) {
+        printBtn.addEventListener('click', function () {
+          window.print();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
